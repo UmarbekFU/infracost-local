@@ -1,0 +1,26 @@
+{
+  "name": "infracost-local",
+  "version": "1.0.0",
+  "description": "Before you deploy, see what it'll cost.",
+  "main": "dist/cli.js",
+  "bin": {
+    "infracost-local": "./run.sh"
+  },
+  "scripts": {
+    "start": "ts-node src/cli.ts",
+    "build": "tsc",
+    "dev": "ts-node src/cli.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^25.2.3",
+    "chalk": "^4.1.2",
+    "commander": "^14.0.3",
+    "js-yaml": "^4.1.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}

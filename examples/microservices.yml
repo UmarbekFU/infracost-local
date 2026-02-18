@@ -1,0 +1,69 @@
+# Microservices: API gateway + 3 services + Postgres + Mongo + Redis
+version: "3.9"
+
+services:
+  gateway:
+    image: traefik:v3
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"
+
+  auth-service:
+    image: myapp/auth:latest
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: "512M"
+
+  api-service:
+    image: myapp/api:latest
+    deploy:
+      replicas: 3
+      resources:
+        limits:
+          cpus: "1"
+          memory: "1G"
+
+  worker:
+    image: myapp/worker:latest
+    deploy:
+      replicas: 2
+      resources:
+        limits:
+          cpus: "1"
+          memory: "2G"
+
+  postgres:
+    image: postgres:16
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: "4G"
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongodata:/data/db
+    deploy:
+      resources:
+        limits:
+          cpus: "2"
+          memory: "4G"
+
+  redis:
+    image: redis:7
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: "1G"
+
+volumes:
+  pgdata:
+  mongodata:
